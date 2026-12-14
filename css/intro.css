@@ -133,8 +133,8 @@
   top: 50%;
   left: 50%;
   width: min(126vmin, 780px);
+  transform: translate(-50%, -50%);
   aspect-ratio: 1;
-  translate: -50% -50%;
   -webkit-mask-image: url("../assets/decor/mandala.webp");
   mask-image: url("../assets/decor/mandala.webp");
   animation: intro-mandala-turn 220s linear infinite;
@@ -145,8 +145,8 @@
   top: 50%;
   left: 50%;
   width: min(104vw, 720px);
+  transform: translate(-50%, -50%);
   aspect-ratio: 0.735;
-  translate: -50% -50%;
   -webkit-mask-image: url("../assets/decor/cadre-230.webp");
   mask-image: url("../assets/decor/cadre-230.webp");
 }
@@ -167,15 +167,15 @@
 
 .intro-ornament.is-corner-right {
   right: -9%;
-  scale: -1 1;
+  transform: scaleX(-1);
 }
 
 @keyframes intro-mandala-turn {
   from {
-    rotate: 0deg;
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   to {
-    rotate: 360deg;
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 

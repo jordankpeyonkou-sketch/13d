@@ -1,0 +1,116 @@
+/* --------------------------------------------------------------------------
+   Replis de compatibilité
+   --------------------------------------------------------------------------
+   Ces règles ne s'activent que sur les navigateurs qui ne comprennent pas
+   encore color-mix() (anciens Safari et Chrome). Sur un navigateur récent,
+   ce fichier ne change rien. Il évite les bordures invisibles et les décors
+   qui disparaissent, sans toucher aux mises en page qui définissent déjà une
+   couleur unie.
+   -------------------------------------------------------------------------- */
+
+@supports not (color: color-mix(in srgb, #000, #fff)) {
+  /* Texte des poèmes. */
+  .poem-scene .poem-text,
+  .poem-scene .poem-memory p,
+  .poem-scene .poem-message p {
+    color: var(--p-ink);
+  }
+
+  .poem-scene .poem-number,
+  .poem-scene .poem-end,
+  .poem-scene .poem-end .text-button,
+  .poem-scene .next-lock-hint,
+  .poem-scene .demo-badge,
+  .poem-scene .scene-signature {
+    color: rgba(243, 236, 220, 0.66);
+  }
+
+  /* Les cartes claires gardent leur encre sombre. */
+  .poem-scene.layout-letter .poem-number,
+  .poem-scene.layout-letter .poem-theme,
+  .poem-scene.layout-letter .poem-end,
+  .poem-scene.layout-letter .poem-end .text-button,
+  .poem-scene.layout-scrapbook .poem-number,
+  .poem-scene.layout-scrapbook .poem-theme,
+  .poem-scene.layout-scrapbook .poem-end {
+    color: rgba(68, 47, 28, 0.72);
+  }
+
+  /* Bordures. */
+  .poem-scene .poem-paper {
+    border-color: rgba(244, 237, 221, 0.26);
+  }
+
+  .poem-scene.layout-letter .poem-paper {
+    border-color: rgba(179, 154, 112, 0.8);
+  }
+
+  .poem-scene.layout-scrapbook .poem-paper {
+    border-color: rgba(83, 60, 34, 0.5);
+  }
+
+  .poem-scene .poem-head,
+  .poem-scene .poem-end {
+    border-color: rgba(244, 237, 221, 0.22);
+  }
+
+  .poem-scene .poem-rule::before,
+  .poem-scene .poem-rule::after {
+    background: linear-gradient(90deg, transparent, var(--p-accent), transparent);
+  }
+
+  /* Fond de lisibilité des cartes. */
+  .paper-backing {
+    background: var(--p-bg);
+  }
+
+  /* Silhouettes et décors dessinés. */
+  .decor-asset.is-mask {
+    background: linear-gradient(155deg, var(--p-glow), var(--p-accent));
+  }
+
+  .decor-petal {
+    background: var(--p-accent);
+  }
+
+  .decor-halo {
+    border-color: var(--p-glow);
+  }
+
+  .decor-mote {
+    background: var(--p-glow);
+  }
+
+  /* Ornements de l'introduction et de la célébration. */
+  .intro-ornament,
+  .finale-asset {
+    background: linear-gradient(
+      158deg,
+      #f6e3b0,
+      rgba(232, 200, 119, 0.4) 55%,
+      rgba(185, 143, 75, 0.08)
+    );
+  }
+
+  /* Panneaux translucides. */
+  .sky-sheet {
+    background: rgba(6, 9, 18, 0.72);
+    border-color: rgba(244, 237, 221, 0.14);
+  }
+
+  .finale-shell {
+    background: rgba(6, 8, 16, 0.94);
+  }
+}
+
+/* Si même les masques ne sont pas compris, on cache les silhouettes plutôt
+   que d'afficher un rectangle plein. */
+@supports not (mask-image: url(x)) {
+  @supports not (-webkit-mask-image: url(x)) {
+    .decor-asset.is-mask,
+    .intro-ornament,
+    .finale-asset {
+      display: none;
+    }
+  }
+}

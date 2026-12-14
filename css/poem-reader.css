@@ -473,7 +473,7 @@
   margin: 0 auto;
   padding: clamp(26px, 5vw, 58px) clamp(20px, 5.4vw, 62px);
   background: var(--p-surface);
-  border: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-ink) 24%, transparent);
   border-radius: 3px;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.33);
   backdrop-filter: blur(5px);
@@ -484,7 +484,7 @@
    lumineux passe derrière un papier très translucide. */
 .paper-backing {
   position: absolute;
-  inset: 0;
+  inset: 1px;
   z-index: -1;
   border-radius: inherit;
   background: color-mix(in srgb, var(--p-bg) 78%, transparent);
@@ -511,7 +511,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 20%, transparent);
 }
 
 .poem-number,
@@ -2351,6 +2351,15 @@
   /* Pas de découpe clip-path sur téléphone : simple fondu, bien plus fluide. */
   .poem-scene.is-reading .poem-paper {
     animation: poem-reveal 360ms var(--ease-out) both;
+  }
+
+  /* Le sceau du coin reste entier au lieu d'être rogné par le bord. */
+  .poem-scene .poem-paper .paper-sigil {
+    top: -24px !important;
+    right: -6px !important;
+    width: 104px !important;
+    height: 104px !important;
+    opacity: 0.4 !important;
   }
 
   /* Ouverture plus courte : on entre dans le poème, pas dans l'attente. */

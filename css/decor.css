@@ -762,7 +762,7 @@
   left: 50%;
   height: 100vh;
   width: calc(100vh * var(--ar));
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   aspect-ratio: var(--ar);
   animation: none;
   transform-origin: 50% 50%;
@@ -772,7 +772,7 @@
   top: 50%;
   left: 50%;
   width: min(132vmin, 980px);
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   aspect-ratio: var(--ar);
   animation: decor-mandala-turn 190s linear infinite;
   transform-origin: 50% 50%;
@@ -780,10 +780,10 @@
 
 @keyframes decor-mandala-turn {
   from {
-    transform: rotate(0deg);
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -791,7 +791,7 @@
   top: 50%;
   left: 50%;
   width: min(110vmin, 860px);
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   aspect-ratio: var(--ar);
   animation: decor-tapestry-breathe 24s ease-in-out infinite alternate;
   transform-origin: 50% 50%;
@@ -800,11 +800,11 @@
 @keyframes decor-tapestry-breathe {
   from {
     opacity: calc(var(--o, 0.12) * 0.7);
-    transform: scale(0.985);
+    transform: translate(-50%, -50%) scale(0.985);
   }
   to {
     opacity: calc(var(--o, 0.12) * 1.15);
-    transform: scale(1.015);
+    transform: translate(-50%, -50%) scale(1.015);
   }
 }
 
@@ -812,7 +812,7 @@
   top: 50%;
   left: 50%;
   width: min(96vmin, 760px);
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   aspect-ratio: var(--ar);
   animation: decor-ornament-breathe 17s ease-in-out infinite alternate;
   transform-origin: 50% 50%;
@@ -821,11 +821,11 @@
 @keyframes decor-ornament-breathe {
   from {
     opacity: calc(var(--o, 0.16) * 0.65);
-    transform: scale(0.98) rotate(-0.6deg);
+    transform: translate(-50%, -50%) scale(0.98) rotate(-0.6deg);
   }
   to {
     opacity: calc(var(--o, 0.16) * 1.15);
-    transform: scale(1.02) rotate(0.6deg);
+    transform: translate(-50%, -50%) scale(1.02) rotate(0.6deg);
   }
 }
 
@@ -833,7 +833,7 @@
   top: 7%;
   left: 50%;
   width: min(64vw, 620px);
-  translate: -50% 0;
+  transform: translateX(-50%);
   aspect-ratio: var(--ar);
   animation: decor-divider-breathe 14s ease-in-out infinite alternate;
   transform-origin: 50% 50%;
@@ -842,11 +842,11 @@
 @keyframes decor-divider-breathe {
   from {
     opacity: calc(var(--o, 0.22) * 0.7);
-    transform: scaleX(0.97);
+    transform: translateX(-50%) scaleX(0.97);
   }
   to {
     opacity: var(--o, 0.22);
-    transform: scaleX(1.03);
+    transform: translateX(-50%) scaleX(1.03);
   }
 }
 

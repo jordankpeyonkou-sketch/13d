@@ -112,3 +112,11 @@ La refonte est donc menée **par couches successives, sans casser le site en lig
 - **Site en ligne** : <https://jordankpeyonkou-sketch.github.io/13d/>.
 - **Hébergement** : GitHub Pages sert la branche `main` à la racine du dépôt. `netlify.toml` reste disponible pour un déploiement Netlify.
 - **Mise à jour** : `git add .`, `git commit -m "..."`, puis `git push`. Les gros ajouts passent mieux en petits commits (les connexions longues peuvent être réinitialisées).
+
+## Compatibilité et affichage mobile (fait ici)
+
+- **`css/compat.css`**, chargé en dernier : replis pour les navigateurs sans `color-mix()` ou sans masques (anciens Safari et Chrome). Ces règles ne s'activent que si la fonctionnalité manque ; elles ne changent rien sur un navigateur récent.
+- **Centrages** : les ornements, cadres et mandalas utilisent un `transform` classique plutôt que les propriétés individuelles `translate`/`rotate`, mieux prises en charge.
+- **Bordures** : le fond de lisibilité des cartes commence à 1 px du bord pour ne plus recouvrir la bordure.
+- **Sceau du coin** : repositionné sur téléphone pour ne plus être rogné.
+- **Vérifié en WebKit** (profil iPhone 13, 390 × 664) : les 20 poèmes, tous les vers visibles, les 56 illustrations chargées, aucun texte rogné, aucune erreur console. Vérifié aussi sans débordement de 320 à 1440 px.

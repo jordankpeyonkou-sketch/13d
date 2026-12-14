@@ -566,7 +566,7 @@
   overflow: hidden;
 }
 
-.finale-hero > :not(.finale-orbits):not(.finale-pair) {
+.finale-hero > :not(.finale-orbits):not(.finale-pair):not(.finale-assets) {
   position: relative;
   z-index: 1;
 }
@@ -599,8 +599,8 @@
   top: 50%;
   left: 50%;
   width: min(124vmin, 820px);
+  transform: translate(-50%, -50%);
   aspect-ratio: 1;
-  translate: -50% -50%;
   -webkit-mask-image: url("../assets/decor/mandala.webp");
   mask-image: url("../assets/decor/mandala.webp");
   opacity: 0.12;
@@ -611,8 +611,8 @@
   top: 3%;
   left: 50%;
   width: min(74vw, 620px);
+  transform: translateX(-50%);
   aspect-ratio: 2.439;
-  translate: -50% 0;
   -webkit-mask-image: url("../assets/decor/separateur.webp");
   mask-image: url("../assets/decor/separateur.webp");
   opacity: 0.22;
@@ -634,15 +634,15 @@
 
 .finale-asset.is-corner-right {
   right: -8%;
-  scale: -1 1;
+  transform: scaleX(-1);
 }
 
 @keyframes finale-mandala-turn {
   from {
-    rotate: 0deg;
+    transform: translate(-50%, -50%) rotate(0deg);
   }
   to {
-    rotate: 360deg;
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
