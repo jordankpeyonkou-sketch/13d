@@ -853,7 +853,7 @@
 /* Entrée du décor ---------------------------------------------------------- */
 
 .scene-decor {
-  animation: decor-arrive 1.3s var(--ease-out) both;
+  animation: decor-arrive 600ms var(--ease-out) both;
 }
 
 @keyframes decor-arrive {
@@ -983,15 +983,15 @@
   }
 
   .slot-mandala {
-    width: min(150vmin, 760px);
+    width: min(98vmin, 640px);
   }
 
   .slot-tapestry {
-    width: min(128vmin, 700px);
+    width: min(94vmin, 580px);
   }
 
   .slot-ornament {
-    width: min(112vmin, 620px);
+    width: min(88vmin, 520px);
   }
 
   .slot-divider {

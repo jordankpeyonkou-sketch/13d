@@ -324,6 +324,7 @@
   display: grid;
   place-items: center;
   width: min(100%, 1220px);
+  min-width: 0;
   min-height: calc(100svh - 60px - 68px - clamp(60px, 11vw, 142px));
   margin: 0 auto;
 }
@@ -376,6 +377,8 @@
   position: relative;
   z-index: 2;
   width: min(100%, 760px);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .scene-signature {
@@ -464,6 +467,8 @@
   position: relative;
   isolation: isolate;
   display: none;
+  min-width: 0;
+  max-width: 100%;
   width: min(100%, 720px);
   margin: 0 auto;
   padding: clamp(26px, 5vw, 58px) clamp(20px, 5.4vw, 62px);
@@ -531,6 +536,8 @@
   letter-spacing: var(--poem-tracking, 0.04em);
   color: var(--p-ink);
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .poem-title:focus {
@@ -572,6 +579,8 @@
   line-height: 1.82;
   letter-spacing: 0.012em;
   color: color-mix(in srgb, var(--p-ink) 96%, transparent);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .poem-text p + p {
@@ -2337,6 +2346,11 @@
   .poem-scene .layout-horizon .poem-paper {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+
+  /* Pas de découpe clip-path sur téléphone : simple fondu, bien plus fluide. */
+  .poem-scene.is-reading .poem-paper {
+    animation: poem-reveal 360ms var(--ease-out) both;
   }
 
   /* Ouverture plus courte : on entre dans le poème, pas dans l'attente. */

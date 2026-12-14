@@ -407,14 +407,20 @@ export function preloadDecorAssets() {
   const loadNext = () => {
     const src = sources.shift();
     if (!src) return;
+    const url = new URL(src, document.baseURI).href;
+    const done = () => schedule(loadNext);
+    // `fetch` remplit le cache HTTP sans décoder toutes les images en mémoire.
+    if (window.fetch) {
+      window.fetch(url, { priority: "low" }).then(done, done);
+      return;
+    }
     const image = new Image();
     image.decoding = "async";
-    const done = () => schedule(loadNext);
     image.addEventListener("load", done, { once: true });
     image.addEventListener("error", done, { once: true });
-    image.src = new URL(src, document.baseURI).href;
+    image.src = url;
   };
-  schedule(loadNext);
+  window.setTimeout(() => schedule(loadNext), 1200);
 }
 
 /* ------------------------------------------------------------------ */
