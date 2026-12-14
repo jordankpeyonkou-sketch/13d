@@ -1,0 +1,82 @@
+/* --------------------------------------------------------------------------
+   Variables globales
+   Les palettes des poèmes sont injectées au niveau de .poem-scene.
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  --ink: #f4eddd;
+  --ink-soft: rgba(244, 237, 221, 0.76);
+  --ink-faint: rgba(244, 237, 221, 0.48);
+  --bg: #070a12;
+  --bg-deep: #04060b;
+  --bg-soft: #0c1220;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.075);
+  --line: rgba(244, 237, 221, 0.14);
+  --line-strong: rgba(244, 237, 221, 0.26);
+
+  --gold: #e8c877;
+  --gold-soft: #f3dfa8;
+  --gold-deep: #b58f4b;
+  --rose: #d98ca6;
+  --blue: #8aa4d6;
+
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Jost", "Segoe UI", sans-serif;
+  --font-mono: "Courier New", ui-monospace, monospace;
+
+  --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.42);
+  --shadow-deep: 0 36px 110px rgba(0, 0, 0, 0.6);
+
+  --radius: 4px;
+  --radius-lg: 10px;
+
+  --page-pad: clamp(18px, 4vw, 54px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-soft: cubic-bezier(0.4, 0.02, 0.2, 1);
+  --dur: 620ms;
+
+  /* --------------------------------------------------------------------
+     Refonte « lumière » : jetons complémentaires (voir NOTES.md).
+     Les anciens jetons restent la base ; ceux-ci ajoutent la palette,
+     la verrerie et le rythme du prompt maître sans rien remplacer.
+     -------------------------------------------------------------------- */
+  --ink-950: #06100f;
+  --forest-900: #0c1f1c;
+  --teal-700: #1d5a5a;
+  --glacier-200: #bfe6ff;
+  --mint-50: #f2fbff;
+  --cream-100: #f4ecdc;
+  --gold-300: #ffd58a;
+  --amber-400: #ffb457;
+  --rose-300: #f4a6a0;
+  --violet-400: #8b7cf6;
+  --citron-300: #f3e86a;
+
+  --font-sans-tight: "Inter Tight", "Jost", "Segoe UI", sans-serif;
+  --font-voice: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-mono-alt: "DM Mono", ui-monospace, "Courier New", monospace;
+
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(18px) saturate(150%);
+  --radius-card: 28px;
+  --radius-pill: 999px;
+
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --breath-duration: 5.2s;
+
+  --z-calendar: 1;
+  --z-audio: 40;
+  --z-reader: 70;
+  --z-finale: 80;
+  --z-intro: 100;
+  --z-dev: 120;
+  --z-toast: 130;
+}

@@ -1,0 +1,633 @@
+/* --------------------------------------------------------------------------
+   Calendrier-constellation
+   -------------------------------------------------------------------------- */
+
+.calendar {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--safe-top) + clamp(22px, 4vw, 46px)) var(--page-pad)
+    calc(var(--safe-bottom) + 64px);
+}
+
+.calendar-inner {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+}
+
+/* En-tête ---------------------------------------------------------------- */
+
+.calendar-header {
+  position: relative;
+  margin-bottom: clamp(24px, 4vw, 38px);
+}
+
+.calendar-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(34px, 7vw, 72px);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wordmark-dot {
+  align-self: center;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(232, 200, 119, 0.7);
+}
+
+.wordmark em {
+  font-family: var(--font-serif);
+  font-size: 1.12em;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--gold-soft);
+}
+
+.topline-date {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+
+.topline-date span:first-child,
+.topline-date span:last-child {
+  color: var(--ink-soft);
+}
+
+.topline-slash {
+  color: rgba(232, 200, 119, 0.62);
+}
+
+.calendar-title {
+  max-width: 13ch;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8.4vw, 6.6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #f7efdd;
+}
+
+.calendar-title span {
+  font-family: var(--font-serif);
+  font-size: 0.7em;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--gold-soft);
+}
+
+.calendar-lede {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.6vw, 1.18rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Tableau de bord -------------------------------------------------------- */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(74px, 0.65fr) minmax(74px, 0.65fr) minmax(190px, 1.7fr);
+  gap: 1px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.dash-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 86px;
+  padding: 16px clamp(14px, 2.4vw, 24px);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.035), transparent 70%),
+    rgba(8, 11, 20, 0.84);
+}
+
+.dash-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+  line-height: 1;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.dash-next {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.countdown {
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.8vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.next-meta {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+/* Progression ------------------------------------------------------------ */
+
+.progress {
+  margin-bottom: clamp(16px, 3vw, 26px);
+}
+
+.progress-track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  background: rgba(244, 237, 221, 0.09);
+  border-radius: 999px;
+}
+
+.progress-available,
+.progress-read {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 900ms var(--ease-out);
+}
+
+.progress-available {
+  background: rgba(232, 200, 119, 0.24);
+}
+
+.progress-read {
+  background: linear-gradient(90deg, #a8844b, #f1d99a 80%, #fff0c6);
+  box-shadow: 0 0 16px rgba(232, 200, 119, 0.35);
+}
+
+.progress-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 9px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.progress-caption span:last-child {
+  flex: 0 0 auto;
+  color: rgba(232, 200, 119, 0.8);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 0.58rem;
+}
+
+/* Constellation ---------------------------------------------------------- */
+
+.constellation {
+  position: relative;
+  height: clamp(460px, 60vw, 690px);
+  overflow: clip;
+  contain: paint;
+  margin-bottom: clamp(22px, 4vw, 34px);
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(30, 45, 83, 0.42), transparent 72%),
+    radial-gradient(45% 40% at 82% 72%, rgba(82, 55, 74, 0.22), transparent 75%),
+    linear-gradient(180deg, rgba(7, 10, 19, 0.6), rgba(5, 7, 13, 0.9));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.4),
+    0 30px 80px rgba(0, 0, 0, 0.24);
+  isolation: isolate;
+}
+
+.constellation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(255, 246, 220, 0.6), transparent),
+    radial-gradient(1px 1px at 72% 38%, rgba(255, 246, 220, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 42% 67%, rgba(255, 246, 220, 0.55), transparent),
+    radial-gradient(1px 1px at 88% 82%, rgba(255, 246, 220, 0.35), transparent),
+    radial-gradient(1px 1px at 25% 88%, rgba(255, 246, 220, 0.3), transparent);
+  background-size: 190px 190px, 260px 260px, 330px 330px, 220px 220px, 290px 290px;
+  opacity: 0.8;
+}
+
+.constellation-aura {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 55%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(111, 136, 202, 0.13), transparent 66%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.constellation-orbit {
+  position: absolute;
+  border: 1px solid rgba(244, 237, 221, 0.055);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-a {
+  top: -34%;
+  left: -14%;
+  width: 74%;
+  aspect-ratio: 1;
+}
+
+.orbit-b {
+  right: -20%;
+  bottom: -46%;
+  width: 78%;
+  aspect-ratio: 1;
+}
+
+.starfield-static {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.static-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff4d2;
+  animation: star-twinkle 6s ease-in-out infinite;
+}
+
+.constellation-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.line-base,
+.line-lit {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-base {
+  stroke: rgba(244, 237, 221, 0.13);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+
+.line-lit {
+  stroke: rgba(232, 200, 119, 0.62);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 5px rgba(232, 200, 119, 0.4));
+  transition: d 900ms var(--ease-out);
+}
+
+.nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: rgba(244, 237, 221, 0.35);
+  transition: color 300ms ease, transform 300ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.node-halo {
+  position: absolute;
+  inset: -9px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: border-color 400ms ease, box-shadow 400ms ease, transform 400ms ease;
+}
+
+.node-icon {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  fill: currentColor;
+  opacity: 0.72;
+  transition: opacity 300ms ease, filter 300ms ease, transform 500ms var(--ease-out);
+}
+
+.node-core {
+  fill: var(--bg-deep);
+}
+
+.node-number {
+  position: absolute;
+  bottom: -17px;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: currentColor;
+  opacity: 0.68;
+  font-variant-numeric: tabular-nums;
+}
+
+.node:hover,
+.node:focus-visible {
+  transform: translate(-50%, -50%) scale(1.09);
+}
+
+/* États */
+
+.node.is-locked {
+  color: rgba(244, 237, 221, 0.22);
+}
+
+.node.is-locked .node-icon {
+  opacity: 0.55;
+}
+
+.node.is-available {
+  color: var(--gold-soft);
+  animation: node-breathe 4.6s ease-in-out infinite;
+}
+
+.node.is-available .node-icon {
+  filter: drop-shadow(0 0 9px rgba(232, 200, 119, 0.55));
+  opacity: 1;
+}
+
+.node.is-available .node-halo {
+  border-color: rgba(232, 200, 119, 0.26);
+  box-shadow: inset 0 0 18px rgba(232, 200, 119, 0.1);
+}
+
+.node.is-available::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff0c2;
+  box-shadow: 0 0 10px 2px rgba(246, 227, 176, 0.7);
+}
+
+.node.is-read {
+  color: rgba(213, 194, 154, 0.62);
+}
+
+.node.is-read .node-icon {
+  opacity: 0.9;
+}
+
+.node.is-read .node-halo {
+  border-color: rgba(213, 194, 154, 0.14);
+}
+
+.node.is-read .node-core {
+  fill: rgba(232, 200, 119, 0.8);
+}
+
+.node.just-unlocked {
+  animation: node-unlock 2.2s var(--ease-out);
+}
+
+.node.is-pulsing .node-halo {
+  animation: node-pulse 900ms var(--ease-out);
+}
+
+.node.is-shaking {
+  animation: node-shake 460ms ease;
+}
+
+.constellation-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88%;
+  padding: 5px 12px;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: rgba(244, 237, 221, 0.36);
+  background: rgba(7, 10, 19, 0.5);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+/* Pied ------------------------------------------------------------------ */
+
+.calendar-footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-star svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+.legend-star.is-locked {
+  color: rgba(244, 237, 221, 0.24);
+}
+
+.legend-star.is-available {
+  color: var(--gold-soft);
+}
+
+.legend-star.is-read {
+  color: rgba(213, 194, 154, 0.62);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.footer-actions .is-hidden {
+  display: none;
+}
+
+.footer-actions .gold-button {
+  min-height: 46px;
+  padding: 0.7em 1.4em;
+  font-size: 0.65rem;
+}
+
+.signature {
+  grid-column: 1 / -1;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: rgba(244, 237, 221, 0.26);
+}
+
+/* Petits ajustements ----------------------------------------------------- */
+
+@media (max-width: 680px) {
+  .calendar-topline {
+    margin-bottom: 38px;
+  }
+
+  .calendar-title {
+    font-size: clamp(2.5rem, 12.5vw, 3.9rem);
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash-next {
+    grid-column: 1 / -1;
+    min-height: 74px;
+    padding-top: 12px;
+    padding-bottom: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  .dash-cell {
+    min-height: 72px;
+  }
+
+  .constellation {
+    height: clamp(440px, 128vw, 560px);
+  }
+
+  .calendar-footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-actions {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .footer-actions .gold-button,
+  .footer-actions .ghost-button {
+    width: 100%;
+  }
+
+  .signature {
+    text-align: center;
+  }
+
+  .node {
+    width: 44px;
+    height: 44px;
+  }
+
+  .node-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .constellation-hint {
+    font-size: 0.54rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .progress-caption {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dashboard {
+    grid-template-columns: 0.85fr 0.85fr;
+  }
+
+  .constellation {
+    height: 450px;
+  }
+
+  .node-number {
+    bottom: -15px;
+  }
+}

@@ -1,0 +1,96 @@
+/* --------------------------------------------------------------------------
+   Accessibilité — focus visible, lecture simple, mouvement réduit
+   --------------------------------------------------------------------------
+   Chargée en dernier : ces règles surchargent volontairement les couches
+   immersives, sans jamais toucher aux couleurs de texte des poèmes.
+   -------------------------------------------------------------------------- */
+
+/* Focus citron, toujours visible sur les fonds sombres comme sur le papier. */
+:where(a, button, [tabindex], input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--citron-300, #f3e86a);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Lecture simple
+   ==========================================================================
+   Activée par la préférence `simple` (atelier ou stockage local). Elle coupe
+   les canvas animés et les transitions, fige les images, et rend tous les
+   vers lisibles immédiatement. Le texte et les contrastes restent identiques.
+   ========================================================================== */
+
+[data-simple="true"] .universe-field,
+[data-simple="true"] .universe-particles,
+[data-simple="true"] .universe-grain,
+[data-simple="true"] .junction-canvas,
+[data-simple="true"] .finale-fx,
+[data-simple="true"] .finale-petals,
+[data-simple="true"] .finale-orbits,
+[data-simple="true"] .finale-veil,
+[data-simple="true"] .universe-aura,
+[data-simple="true"] .universe-light {
+  display: none !important;
+}
+
+[data-simple="true"] .universe-image,
+[data-simple="true"] .universe-image-c {
+  animation: none !important;
+  transform: none !important;
+  filter: none;
+}
+
+[data-simple="true"] .verse-line {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+[data-simple="true"] .poem-paper,
+[data-simple="true"] .poem-title,
+[data-simple="true"] .poem-rule,
+[data-simple="true"] .scene-emblem,
+[data-simple="true"] .wish-flame,
+[data-simple="true"] .finale-pair span,
+[data-simple="true"] .sky-star,
+[data-simple="true"] .finale-heart-star {
+  animation: none !important;
+}
+
+[data-simple="true"] .poem-paper {
+  clip-path: none !important;
+}
+
+[data-simple="true"] .reader,
+[data-simple="true"] .reader-shell,
+[data-simple="true"] .finale,
+[data-simple="true"] .finale-shell,
+[data-simple="true"] .letter-paper,
+[data-simple="true"] .envelope-flap,
+[data-simple="true"] .finale-pair span {
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+
+[data-simple="true"] .finale-heart-line {
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+}
+
+[data-simple="true"] .finale [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Sous mouvement réduit, les flammes du vœu et les pétales restent lisibles. */
+@media (prefers-reduced-motion: reduce) {
+  .finale-petals,
+  .finale-orbits {
+    display: none;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

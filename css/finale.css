@@ -1,0 +1,1879 @@
+/* --------------------------------------------------------------------------
+   Finale — célébration, mosaïque, souvenirs
+   -------------------------------------------------------------------------- */
+
+.finale {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-finale);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+.finale.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.finale-shell {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(50% 40% at 50% 18%, rgba(232, 200, 119, 0.14), transparent 72%),
+    radial-gradient(38% 34% at 80% 48%, rgba(217, 140, 166, 0.1), transparent 74%),
+    radial-gradient(46% 44% at 18% 68%, rgba(138, 164, 214, 0.08), transparent 74%),
+    linear-gradient(180deg, #080710, #0a0812 56%, #06060b);
+  transform: scale(0.996);
+  transition: transform 600ms var(--ease-out);
+}
+
+.finale-shell.is-open {
+  transform: scale(1);
+}
+
+.finale-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.finale-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 24%, rgba(255, 246, 220, 0.55), transparent),
+    radial-gradient(1px 1px at 78% 16%, rgba(255, 246, 220, 0.42), transparent),
+    radial-gradient(1.4px 1.4px at 42% 72%, rgba(255, 246, 220, 0.38), transparent),
+    radial-gradient(1px 1px at 88% 82%, rgba(255, 246, 220, 0.3), transparent);
+  background-size: 300px 300px, 380px 380px, 440px 440px, 350px 350px;
+  opacity: 0.7;
+}
+
+.finale-scroll {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 237, 221, 0.18) transparent;
+}
+
+.finale-close {
+  position: fixed;
+  top: calc(var(--safe-top) + 12px);
+  left: max(14px, env(safe-area-inset-left, 0px));
+  z-index: 8;
+  background: rgba(8, 8, 13, 0.56);
+  border: 1px solid rgba(244, 237, 221, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.finale-close .bar-arrow {
+  border: 0;
+  width: 26px;
+  height: 26px;
+}
+
+/* Héros ------------------------------------------------------------------ */
+
+.finale-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--safe-top) + 80px) clamp(20px, 5vw, 64px)
+    calc(var(--safe-bottom) + 70px);
+  text-align: center;
+}
+
+.finale-kicker {
+  font-size: clamp(0.6rem, 1.5vw, 0.7rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.finale-title {
+  max-width: 12ch;
+  margin-top: clamp(16px, 3vw, 28px);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 10.5vw, 7rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fbf3df;
+  text-shadow:
+    0 0 50px rgba(232, 200, 119, 0.2),
+    0 26px 80px rgba(0, 0, 0, 0.6);
+  animation: finale-title-in 1.5s var(--ease-out) both;
+}
+
+.finale-title span {
+  display: block;
+  margin-top: 0.1em;
+  font-family: var(--font-serif);
+  font-size: 0.32em;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--gold-soft);
+}
+
+.finale-ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(280px, 65vw);
+  margin: clamp(20px, 4vw, 34px) 0;
+  color: var(--gold);
+}
+
+.finale-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 200, 119, 0.55), transparent);
+}
+
+.finale-ornament svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  filter: drop-shadow(0 0 8px rgba(232, 200, 119, 0.5));
+}
+
+.finale-message {
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.5vw, 1.34rem);
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.finale-date {
+  margin-top: clamp(20px, 4vw, 32px);
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 221, 0.34);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+.finale-universes,
+.finale-memories {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(54px, 9vw, 100px) clamp(18px, 5vw, 54px);
+}
+
+.finale-universes {
+  border-top: 1px solid rgba(244, 237, 221, 0.1);
+}
+
+.finale-section-head {
+  margin-bottom: clamp(24px, 4vw, 40px);
+  text-align: center;
+}
+
+.finale-section-head .eyebrow {
+  color: var(--gold);
+}
+
+.finale-section-head h2 {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.6vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #f5ecd9;
+}
+
+/* Mosaïque --------------------------------------------------------------- */
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.mosaic-tile {
+  --tile-bg: #0a0a12;
+  --tile-ink: #f0e8d6;
+  --tile-accent: #d8b56a;
+  --tile-accent2: #8aa4d6;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  padding: 13px;
+  text-align: left;
+  color: var(--tile-ink);
+  background:
+    radial-gradient(80% 70% at 30% 16%, color-mix(in srgb, var(--tile-accent2) 18%, transparent), transparent 72%),
+    var(--tile-bg);
+  border: 1px solid color-mix(in srgb, var(--tile-ink) 13%, transparent);
+  border-radius: 3px;
+  transition: transform 360ms var(--ease-out), border-color 300ms ease, box-shadow 360ms ease;
+  animation: tile-in 800ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+.mosaic-tile:hover,
+.mosaic-tile:focus-visible {
+  z-index: 2;
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--tile-accent) 58%, transparent);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+}
+
+.tile-motif {
+  position: absolute;
+  top: -8%;
+  right: -12%;
+  width: 86%;
+  color: var(--tile-accent);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.tile-motif .m-line {
+  stroke: var(--tile-accent);
+}
+
+.tile-motif .m-line-soft {
+  stroke: var(--tile-accent2);
+}
+
+.tile-motif .m-fill {
+  fill: var(--tile-accent);
+}
+
+.tile-motif .m-fill-soft {
+  fill: var(--tile-accent2);
+}
+
+.tile-motif .m-dot {
+  fill: var(--tile-accent2);
+}
+
+.tile-number {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--tile-accent);
+}
+
+.tile-title {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: clamp(0.74rem, 1.2vw, 0.92rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--tile-ink) 86%, transparent);
+}
+
+.tile-phase {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  font-size: 0.44rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tile-ink) 40%, transparent);
+}
+
+/* Souvenirs -------------------------------------------------------------- */
+
+.finale-memories {
+  padding-top: clamp(40px, 7vw, 70px);
+  border-top: 1px solid rgba(244, 237, 221, 0.1);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 28px);
+}
+
+.memory {
+  position: relative;
+  padding: 9px 9px 13px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(244, 237, 221, 0.1);
+  border-radius: 3px;
+  transform: rotate(calc((var(--i) % 3 - 1) * 0.55deg));
+  animation: memory-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.memory:nth-child(3n + 2) {
+  margin-top: clamp(0px, 4vw, 40px);
+}
+
+.memory-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background:
+    linear-gradient(140deg, rgba(232, 200, 119, 0.12), transparent 60%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.memory-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms var(--ease-out), filter 500ms ease;
+}
+
+.memory:hover .memory-frame img {
+  transform: scale(1.035);
+}
+
+.memory.image-missing .memory-frame {
+  display: grid;
+  place-items: center;
+}
+
+.memory.image-missing .memory-frame::after {
+  content: "Image indisponible";
+  padding: 12px;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.memory.image-missing img {
+  display: none;
+}
+
+.memory figcaption {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.memory-date {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.memory-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: clamp(30px, 6vw, 56px) clamp(20px, 4vw, 36px);
+  text-align: center;
+  border: 1px dashed rgba(244, 237, 221, 0.16);
+  border-radius: 4px;
+}
+
+.memory-empty-star {
+  color: var(--gold);
+}
+
+.memory-empty-star svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  filter: drop-shadow(0 0 10px rgba(232, 200, 119, 0.4));
+}
+
+.memory-empty p {
+  margin-top: 15px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.memory-empty-note {
+  margin-top: 16px;
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Pied ------------------------------------------------------------------- */
+
+.finale-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: clamp(44px, 8vw, 80px) 24px calc(var(--safe-bottom) + 54px);
+  text-align: center;
+  border-top: 1px solid rgba(244, 237, 221, 0.1);
+}
+
+.finale-signature {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.6vw, 1.3rem);
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.finale-footer .gold-button {
+  min-width: 250px;
+}
+
+.finale-note {
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 221, 0.28);
+}
+
+@media (max-width: 900px) {
+  .mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .finale-hero {
+    min-height: 100svh;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .finale-title {
+    font-size: clamp(2.5rem, 14vw, 4rem);
+  }
+
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mosaic-tile {
+    aspect-ratio: 1 / 1.02;
+    padding: 11px;
+  }
+
+  .tile-phase {
+    display: none;
+  }
+
+  .tile-title {
+    font-size: 0.82rem;
+  }
+
+  .memory-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .memory:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+
+  .memory {
+    transform: none;
+  }
+
+  .finale-footer .gold-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .mosaic-tile {
+    aspect-ratio: 1 / 1.12;
+  }
+
+  .tile-title {
+    font-size: 0.76rem;
+  }
+}
+
+/* ==========================================================================
+   CÉLÉBRATION IMMERSIVE
+   ========================================================================== */
+
+/* L'univers de la célébration respire derrière le contenu. */
+.finale-shell .universe {
+  z-index: 0;
+}
+
+.finale-shell .universe-image-a {
+  opacity: 0.5;
+}
+
+.finale-shell .universe-image-b {
+  opacity: 0.38;
+}
+
+.finale-shell .universe-image-c {
+  opacity: 0.26;
+}
+
+.finale-shell .universe-veil {
+  opacity: 0.92;
+}
+
+.finale-shell .universe-light {
+  opacity: 0.72;
+}
+
+/* Héros ------------------------------------------------------------------ */
+
+.finale-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.finale-hero > :not(.finale-orbits):not(.finale-pair) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Illustrations de l'auteur dans la célébration : silhouettes dorées discrètes. */
+.finale-hero > .finale-assets {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.finale-asset {
+  position: absolute;
+  background: linear-gradient(
+    158deg,
+    rgba(246, 227, 176, 0.78),
+    rgba(232, 200, 119, 0.28) 55%,
+    rgba(185, 143, 75, 0.04)
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  opacity: 0.16;
+}
+
+.finale-asset.is-mandala {
+  top: 50%;
+  left: 50%;
+  width: min(124vmin, 820px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  -webkit-mask-image: url("../assets/decor/mandala.webp");
+  mask-image: url("../assets/decor/mandala.webp");
+  opacity: 0.12;
+  animation: finale-mandala-turn 240s linear infinite;
+}
+
+.finale-asset.is-ornament {
+  top: 3%;
+  left: 50%;
+  width: min(74vw, 620px);
+  aspect-ratio: 2.439;
+  translate: -50% 0;
+  -webkit-mask-image: url("../assets/decor/separateur.webp");
+  mask-image: url("../assets/decor/separateur.webp");
+  opacity: 0.22;
+}
+
+.finale-asset.is-corner-left,
+.finale-asset.is-corner-right {
+  bottom: -4%;
+  width: min(38vw, 300px);
+  aspect-ratio: 0.714;
+  -webkit-mask-image: url("../assets/decor/fleurs-46.webp");
+  mask-image: url("../assets/decor/fleurs-46.webp");
+  opacity: 0.2;
+}
+
+.finale-asset.is-corner-left {
+  left: -8%;
+}
+
+.finale-asset.is-corner-right {
+  right: -8%;
+  scale: -1 1;
+}
+
+@keyframes finale-mandala-turn {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-asset.is-mandala {
+    animation: none;
+  }
+}
+
+[data-simple="true"] .finale-asset {
+  display: none;
+}
+
+.finale-orbits {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translateY(calc(var(--finale-shift, 0) * 0.04px));
+}
+
+.finale-orbits span {
+  position: absolute;
+  width: min(96vmin, 760px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(232, 200, 119, 0.09);
+  border-radius: 50%;
+  animation: finale-orbit 80s linear infinite;
+}
+
+.finale-orbits span:nth-child(2) {
+  width: min(70vmin, 560px);
+  border-style: dashed;
+  border-color: rgba(217, 140, 166, 0.11);
+  animation-duration: 110s;
+  animation-direction: reverse;
+}
+
+.finale-orbits span:nth-child(3) {
+  width: min(118vmin, 940px);
+  border-color: rgba(138, 164, 214, 0.08);
+  animation-duration: 150s;
+}
+
+@keyframes finale-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Cœur-constellation ------------------------------------------------------ */
+
+.finale-constellation {
+  width: min(280px, 58vw);
+  height: auto;
+  margin-bottom: clamp(10px, 2vw, 20px);
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(232, 200, 119, 0.22));
+  transform: translateY(calc(var(--finale-shift, 0) * 0.05px));
+}
+
+.finale-heart-line {
+  fill: none;
+  stroke: rgba(232, 200, 119, 0.5);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: finale-heart-draw 3.2s var(--ease-out) 0.35s forwards;
+}
+
+.finale-heart-star {
+  fill: #ffe9a8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: finale-heart-star 1.1s var(--ease-out) both;
+  animation-delay: calc(0.7s + var(--i) * 0.085s);
+}
+
+@keyframes finale-heart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes finale-heart-star {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+/* Les deux lueurs se rejoignent dans la célébration ------------------------ */
+
+.finale-pair {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  z-index: 0;
+  width: min(420px, 70vw);
+  height: 80px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.finale-pair span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.finale-pair .is-her {
+  background: #ffc46b;
+  box-shadow:
+    0 0 40px 10px rgba(255, 196, 107, 0.26),
+    0 0 12px 2px rgba(255, 196, 107, 0.7);
+  animation: merge-her 9s var(--ease-inout) 1.2s both;
+}
+
+.finale-pair .is-him {
+  background: #bfe6ff;
+  box-shadow:
+    0 0 40px 10px rgba(191, 230, 255, 0.24),
+    0 0 12px 2px rgba(191, 230, 255, 0.65);
+  animation: merge-him 9s var(--ease-inout) 1.2s both;
+}
+
+.finale-pair .is-one {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 60px 18px rgba(255, 255, 255, 0.32),
+    0 0 130px 46px rgba(191, 230, 255, 0.18);
+  opacity: 0;
+  animation: merge-one 9s var(--ease-inout) 1.2s both;
+}
+
+@keyframes merge-her {
+  0% {
+    translate: calc(-50% - 150px) -50%;
+  }
+  70%,
+  100% {
+    translate: calc(-50% - 3px) -50%;
+  }
+}
+
+@keyframes merge-him {
+  0% {
+    translate: calc(-50% + 150px) -50%;
+  }
+  70%,
+  100% {
+    translate: calc(-50% + 3px) -50%;
+  }
+}
+
+@keyframes merge-one {
+  0%,
+  66% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  78% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+
+/* Le vœu : vingt flammes qui s'éteignent ---------------------------------- */
+
+.finale-wish {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(430px, 90vw);
+  margin-top: clamp(26px, 5vw, 44px);
+}
+
+.wish-flames {
+  position: relative;
+  width: 100%;
+  height: 86px;
+}
+
+.wish-flame {
+  position: absolute;
+  bottom: var(--y);
+  left: var(--x);
+  width: 4px;
+  height: 16px;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 74%, #fff8d6, #ffd58a 40%, #ff9a3c 76%, transparent 80%);
+  box-shadow:
+    0 0 12px 4px rgba(255, 190, 90, 0.24),
+    0 0 26px 10px rgba(255, 150, 60, 0.1);
+  transform: translate(-50%, 0);
+  transform-origin: 50% 100%;
+  animation: wish-flicker 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.14s);
+  transition: opacity 500ms ease, transform 900ms var(--ease-out);
+}
+
+.finale-wish.is-blown .wish-flame {
+  opacity: 0;
+  transform: translate(calc(-50% + 10px), -18px) scale(0.2);
+  transition-delay: calc(var(--i) * 45ms);
+  animation: none;
+}
+
+.finale-wish.is-blown .wish-flame::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 30px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(232, 232, 232, 0.3), transparent);
+  filter: blur(2px);
+  animation: wish-smoke 2.6s ease-out both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.wish-title {
+  margin-top: 2px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.25rem, 3.4vw, 1.55rem);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #f7ecd7;
+}
+
+.wish-blow {
+  position: relative;
+  min-height: 48px;
+  padding: 0 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  color: var(--ink);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  transition: background 300ms ease, border-color 300ms ease;
+}
+
+.wish-blow::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--hold, 0) * 100%);
+  background: linear-gradient(90deg, rgba(243, 232, 106, 0.24), rgba(243, 232, 106, 0.5));
+}
+
+.wish-blow span {
+  position: relative;
+}
+
+.wish-blow:hover,
+.wish-blow:focus-visible {
+  border-color: rgba(243, 232, 106, 0.55);
+}
+
+.finale-wish.is-blown .wish-blow {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.wish-status {
+  min-height: 1.4em;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 221, 0.55);
+}
+
+@keyframes wish-flicker {
+  0%,
+  100% {
+    transform: translate(-50%, 0) scaleY(1) skewX(0deg);
+    opacity: 0.9;
+  }
+  35% {
+    transform: translate(-50%, -1px) scaleY(1.12) skewX(3deg);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(-50%, 0.5px) scaleY(0.92) skewX(-2deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes wish-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scaleY(0.4);
+  }
+  22% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -28px) scaleY(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-flame {
+    animation: none;
+  }
+
+  .finale-wish.is-blown .wish-flame {
+    transition-duration: 220ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* Typographie de la célébration ------------------------------------------- */
+
+.finale-title {
+  font-family: "Gloock", var(--font-display);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.finale-title span {
+  font-family: "Pinyon Script", "Segoe Script", cursive;
+  font-size: 0.52em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.finale-kicker,
+.finale-date,
+.finale-note,
+.finale-section-head .eyebrow {
+  font-family: "Tenor Sans", var(--font-ui);
+}
+
+.finale-section-head h2 {
+  font-family: "Marcellus", var(--font-display);
+}
+
+.finale-message {
+  font-family: "Cormorant Garamond", var(--font-serif);
+}
+
+.finale-signature {
+  font-family: "Pinyon Script", "Segoe Script", cursive;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+/* Invitation à défiler ---------------------------------------------------- */
+
+.finale-scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(26px, 5vw, 46px);
+  font-family: "Tenor Sans", var(--font-ui);
+  font-size: 0.54rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 221, 0.4);
+}
+
+.cue-arrow {
+  display: inline-block;
+  animation: cue-bounce 2.4s ease-in-out infinite;
+}
+
+@keyframes cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Pétales et rayons de la célébration -------------------------------------- */
+
+.finale-shell::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10%;
+  z-index: 2;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 50% 0%,
+    transparent 0 8%,
+    rgba(255, 233, 168, 0.05) 10%,
+    transparent 12% 18%,
+    rgba(217, 140, 166, 0.04) 20%,
+    transparent 22% 30%,
+    rgba(255, 233, 168, 0.045) 32%,
+    transparent 34%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  transform-origin: 50% 0;
+  animation: finale-rays 90s linear infinite;
+}
+
+@keyframes finale-rays {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.finale-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.finale-petals span {
+  position: absolute;
+  top: -8%;
+  left: calc(2% + var(--i) * 8.2%);
+  width: calc(7px + var(--i) * 0.35px);
+  height: calc(5px + var(--i) * 0.22px);
+  border-radius: 62% 4% 62% 4%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 218, 226, 0.9),
+    rgba(217, 140, 166, 0.5) 58%,
+    transparent 72%
+  );
+  opacity: 0;
+  filter: blur(0.2px);
+  animation: finale-petal calc(19s + var(--i) * 1.6s) linear infinite;
+  animation-delay: calc(var(--i) * -2.3s);
+}
+
+@keyframes finale-petal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(6vw, 52vh, 0) rotate(180deg);
+    opacity: 0.55;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-3vw, 112vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Mosaïque : chaque tuile montre son univers. ------------------------------ */
+
+.mosaic-tile {
+  isolation: isolate;
+}
+
+.mosaic-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--tile-image, none);
+  background-position: center;
+  background-size: cover;
+  opacity: 0.26;
+  mix-blend-mode: soft-light;
+  filter: saturate(1.15);
+  transition: opacity 500ms ease, transform 1s var(--ease-out);
+}
+
+.mosaic-tile:hover::before,
+.mosaic-tile:focus-visible::before {
+  opacity: 0.44;
+  transform: scale(1.06);
+}
+
+/* Révélations au défilement ----------------------------------------------- */
+
+.finale.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+}
+
+.finale.has-reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 620px) {
+  .finale-constellation {
+    width: min(210px, 54vw);
+  }
+
+  .finale-title span {
+    font-size: 0.44em;
+  }
+
+  .finale-orbits span {
+    width: 130vmin;
+  }
+}
+
+/* ==========================================================================
+   LA LETTRE
+   ========================================================================== */
+
+.finale-letter {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: clamp(54px, 9vw, 100px) clamp(18px, 5vw, 54px);
+  border-top: 1px solid rgba(244, 237, 221, 0.1);
+}
+
+.letter-stage {
+  display: grid;
+  justify-items: center;
+  gap: clamp(22px, 4vw, 38px);
+  position: relative;
+}
+
+.letter-gift {
+  position: absolute;
+  right: -2%;
+  bottom: 2%;
+  width: clamp(48px, 8vw, 74px);
+  height: auto;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
+  pointer-events: none;
+  opacity: 0.9;
+  transition:
+    opacity 500ms var(--ease-out),
+    scale 500ms var(--ease-out);
+}
+
+.letter-stage.is-open .letter-gift {
+  opacity: 0;
+  scale: 0.78;
+}
+
+[data-simple="true"] .letter-gift {
+  display: none;
+}
+
+/* Enveloppe --------------------------------------------------------------- */
+
+.letter-envelope {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(340px, 80vw);
+  padding: 0;
+  color: var(--gold-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  perspective: 1100px;
+}
+
+.envelope-shell {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.45));
+  transition: transform 600ms var(--ease-out);
+}
+
+.letter-envelope:hover .envelope-shell,
+.letter-envelope:focus-visible .envelope-shell {
+  transform: translateY(-4px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #5c171d, #2c090c);
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 190, 0.08);
+}
+
+.envelope-note {
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  left: 8%;
+  z-index: 2;
+  height: 78%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f8eedb, #eadfc8);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 800ms 150ms var(--ease-out);
+}
+
+.envelope-note::before {
+  content: "";
+  position: absolute;
+  inset: 16% 12%;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 13px,
+    rgba(90, 60, 40, 0.18) 13px 14px
+  );
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #7a2229, #3a0d11 70%);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #8a2a32, #4a1116);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: 50% 0;
+  transition: transform 800ms var(--ease-out), z-index 0s 400ms;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 9vw, 44px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f0a0a6, #a7333c 55%, #5e1218);
+  color: #ffe6d0;
+  font-size: 0.9rem;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 2px rgba(255, 220, 210, 0.25);
+  transition: opacity 300ms 250ms ease, scale 600ms var(--ease-out);
+}
+
+.letter-stage.is-open .envelope-flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+}
+
+.letter-stage.is-open .envelope-note {
+  transform: translateY(-42%);
+}
+
+.letter-stage.is-open .envelope-seal {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.envelope-caption {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.envelope-script {
+  font-family: "Pinyon Script", "Segoe Script", cursive;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.envelope-hint {
+  font-family: "Tenor Sans", var(--font-ui);
+  font-size: 0.54rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 221, 0.42);
+}
+
+/* Papier de la lettre ----------------------------------------------------- */
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 720px);
+  padding: clamp(26px, 6vw, 64px);
+  overflow: hidden;
+  color: #33261b;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.65), transparent 60%),
+    linear-gradient(180deg, #f8efdd, #ecdfc6);
+  border-radius: 3px 6px 4px 7px / 6px 3px 7px 4px;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.5),
+    inset 0 0 60px rgba(120, 84, 48, 0.12);
+  animation: letter-out 900ms var(--ease-out) both;
+}
+
+.letter-paper:focus {
+  outline: none;
+}
+
+.letter-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(90, 60, 30, 0.16) 0.5px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+.letter-paper > :not(.letter-grain) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes letter-out {
+  from {
+    filter: blur(5px);
+    transform: translateY(-26px) scale(0.97);
+  }
+  to {
+    filter: none;
+    transform: none;
+  }
+}
+
+.letter-kicker {
+  font-family: "Tenor Sans", var(--font-ui);
+  font-size: 0.55rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(90, 60, 40, 0.6);
+}
+
+.letter-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 clamp(20px, 4vw, 32px);
+}
+
+.letter-rule::before,
+.letter-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 80, 45, 0.4), transparent);
+}
+
+.letter-rule span {
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  background: #8a4b34;
+}
+
+.letter-body {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(1.04rem, 2.4vw, 1.2rem);
+  line-height: 1.86;
+}
+
+.letter-body p + p {
+  margin-top: 1.15em;
+}
+
+.letter-salutation {
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: "Pinyon Script", "Segoe Script", cursive;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  line-height: 1;
+  color: #6d3324;
+}
+
+.letter-body p:nth-of-type(2)::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: "Gloock", Georgia, serif;
+  font-size: 3.1em;
+  line-height: 0.78;
+  color: #8a4b34;
+}
+
+.letter-close {
+  margin-top: clamp(22px, 4vw, 34px);
+  color: #6d4a33;
+  border-color: rgba(90, 60, 40, 0.3);
+}
+
+.letter-close:hover,
+.letter-close:focus-visible {
+  color: #3b2417;
+  border-color: rgba(90, 60, 40, 0.6);
+}
+
+@media (max-width: 620px) {
+  .finale-letter {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .letter-paper {
+    padding: 24px 20px 28px;
+  }
+
+  .envelope-shell {
+    aspect-ratio: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-shell,
+  .envelope-note,
+  .envelope-flap,
+  .envelope-seal,
+  .letter-paper {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .letter-paper {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-heart-line,
+  .finale-heart-star,
+  .finale-orbits span,
+  .finale-shell::before,
+  .cue-arrow {
+    animation: none !important;
+  }
+
+  .finale-petals {
+    display: none;
+  }
+
+  .finale-heart-line {
+    stroke-dashoffset: 0;
+  }
+
+  .finale-heart-star {
+    opacity: 0.9;
+  }
+
+  .finale.has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Lanternes, feux, lac et repos (phase 3)
+   ========================================================================== */
+
+.finale-lanterns,
+.finale-fire,
+.finale-lake {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(54px, 9vw, 100px) clamp(18px, 5vw, 54px);
+  border-top: 1px solid rgba(244, 237, 221, 0.08);
+}
+
+.finale-section-note,
+.lake-note {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(244, 237, 221, 0.56);
+}
+
+/* Lanternes --------------------------------------------------------------- */
+
+.lantern-sky {
+  position: relative;
+  height: clamp(320px, 54vw, 430px);
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    radial-gradient(60% 52% at 50% 82%, rgba(232, 200, 119, 0.12), transparent 72%),
+    linear-gradient(180deg, rgba(8, 7, 18, 0.2), rgba(8, 7, 18, 0.68));
+}
+
+.lantern {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--lift);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 96px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #f7ecd7;
+  cursor: pointer;
+  transform: translateX(-50%);
+  animation: lantern-float 8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--delay) * -1);
+}
+
+.lantern-body {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 32px;
+  border-radius: 44% 44% 50% 50% / 30% 30% 58% 58%;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--lantern) 70%, #fff5d8), color-mix(in srgb, var(--lantern) 82%, #140a06));
+  box-shadow:
+    0 0 16px 5px color-mix(in srgb, var(--lantern) 42%, transparent),
+    0 10px 26px 8px color-mix(in srgb, var(--lantern) 18%, transparent);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
+}
+
+.lantern-flame {
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 3px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 70%, #fff8d6, #ffb457 60%, transparent 76%);
+  transform: translateX(-50%);
+  filter: blur(0.4px);
+}
+
+.lantern-word {
+  font-family: var(--font-mono-alt, "DM Mono", monospace);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.lantern:hover .lantern-body,
+.lantern:focus-visible .lantern-body {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow:
+    0 0 24px 8px color-mix(in srgb, var(--lantern) 58%, transparent),
+    0 12px 30px 10px color-mix(in srgb, var(--lantern) 24%, transparent);
+}
+
+@keyframes lantern-float {
+  from {
+    transform: translate(-50%, 4px) rotate(-1.2deg);
+  }
+  to {
+    transform: translate(calc(-50% + 4px), -10px) rotate(1.4deg);
+  }
+}
+
+/* Vingt feux -------------------------------------------------------------- */
+
+.fire-stage {
+  position: relative;
+  height: clamp(280px, 46vw, 380px);
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    radial-gradient(52% 44% at 50% 56%, rgba(93, 242, 195, 0.08), transparent 70%),
+    radial-gradient(48% 44% at 24% 34%, rgba(255, 154, 208, 0.09), transparent 72%),
+    linear-gradient(180deg, rgba(6, 8, 18, 0.32), rgba(6, 8, 18, 0.74));
+}
+
+.fire-burst {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c1);
+  box-shadow: 0 0 12px 4px color-mix(in srgb, var(--c1) 46%, transparent);
+  opacity: 0;
+}
+
+.fire-stage.is-live .fire-burst {
+  animation: fire-bloom 1.2s ease-out var(--t) both;
+}
+
+.fire-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--c2);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--c2) 40%, transparent);
+}
+
+.fire-stage.is-live .fire-spark {
+  animation: fire-fly var(--d) ease-out var(--t) both;
+}
+
+.fire-burst.is-still {
+  opacity: 0.7;
+}
+
+.fire-burst.is-still .fire-spark {
+  animation: none !important;
+  transform: translate(var(--dx), var(--dy)) scale(0.7);
+  opacity: 0.6;
+}
+
+.fire-actions {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.fire-status {
+  min-height: 1.5em;
+  font-family: var(--font-mono-alt, "DM Mono", monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 221, 0.52);
+  text-align: center;
+}
+
+@keyframes fire-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes fire-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.24);
+  }
+}
+
+/* Lac miroir -------------------------------------------------------------- */
+
+.lake {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  max-width: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 50% at 50% 22%, rgba(232, 200, 119, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(10, 12, 26, 0.28), rgba(10, 12, 26, 0.82));
+}
+
+.lake-shore {
+  position: relative;
+  z-index: 1;
+  padding: clamp(22px, 4vw, 38px) 0 clamp(6px, 1vw, 12px);
+}
+
+.lake-shore .finale-constellation {
+  width: min(230px, 52vw);
+  margin: 0;
+}
+
+.lake-water {
+  position: relative;
+  width: 100%;
+  height: clamp(110px, 18vw, 160px);
+  background: linear-gradient(180deg, rgba(191, 230, 255, 0.1), rgba(6, 8, 18, 0.7));
+  border-top: 1px solid rgba(191, 230, 255, 0.16);
+}
+
+.lake-line {
+  position: absolute;
+  left: 50%;
+  top: calc(12% + var(--i) * 18%);
+  width: calc(26% + var(--i) * 12%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 233, 168, 0.42), transparent);
+  transform: translateX(-50%);
+  animation: lake-drift 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.7s);
+}
+
+@keyframes lake-drift {
+  from {
+    transform: translate(-54%, 0) scaleX(0.9);
+    opacity: 0.4;
+  }
+  to {
+    transform: translate(-46%, 3px) scaleX(1.1);
+    opacity: 0.85;
+  }
+}
+
+/* Repos ------------------------------------------------------------------- */
+
+.finale-rest {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: clamp(60px, 10vw, 110px) clamp(18px, 5vw, 54px);
+  border-top: 1px solid rgba(244, 237, 221, 0.08);
+  text-align: center;
+}
+
+.rest-title {
+  margin: 10px 0 26px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.4vw, 2.9rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #f5ecd9;
+}
+
+.rest-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rest-pill {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  color: var(--ink);
+  font-family: var(--font-mono-alt, "DM Mono", monospace);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 260ms ease, border-color 260ms ease, transform 260ms ease;
+}
+
+.rest-pill:hover,
+.rest-pill:focus-visible {
+  border-color: rgba(243, 232, 106, 0.55);
+  background: rgba(243, 232, 106, 0.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 560px) {
+  .lantern {
+    max-width: 74px;
+  }
+
+  .lantern-word {
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+  }
+
+  .rest-pill {
+    padding: 0 16px;
+    font-size: 0.52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern,
+  .lake-line {
+    animation: none;
+  }
+
+  .fire-stage.is-live .fire-burst,
+  .fire-stage.is-live .fire-spark {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

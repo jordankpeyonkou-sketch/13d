@@ -1,0 +1,419 @@
+/* --------------------------------------------------------------------------
+   Adaptations fines (les composants ont déjà leurs règles mobiles)
+   -------------------------------------------------------------------------- */
+
+/* Grands écrans ---------------------------------------------------------- */
+
+@media (min-width: 1440px) {
+  .calendar {
+    padding-top: calc(var(--safe-top) + 54px);
+  }
+
+  .constellation {
+    height: 720px;
+  }
+
+  .poem-scene {
+    padding-left: 72px;
+    padding-right: 72px;
+  }
+}
+
+/* Tablettes -------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .calendar-title {
+    max-width: 12ch;
+  }
+
+  .reader-bar-title {
+    max-width: 44vw;
+  }
+}
+
+@media (max-width: 820px) {
+  .calendar-lede {
+    max-width: 38ch;
+  }
+
+  .reader-bar-title {
+    max-width: 50vw;
+  }
+
+  .scene-body {
+    min-height: calc(100svh - 60px - 68px - 100px);
+  }
+}
+
+/* Téléphones ------------------------------------------------------------- */
+
+@media (max-width: 520px) {
+  :root {
+    --page-pad: 18px;
+  }
+
+  .calendar {
+    padding-bottom: calc(var(--safe-bottom) + 90px);
+  }
+
+  .calendar-topline {
+    gap: 10px;
+  }
+
+  .wordmark {
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
+  }
+
+  .wordmark em {
+    font-size: 1.05em;
+  }
+
+  .topline-date {
+    font-size: 0.69rem;
+  }
+
+  .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+  }
+
+  .calendar-lede {
+    font-size: 0.98rem;
+  }
+
+  .constellation-hint {
+    bottom: 12px;
+  }
+
+  .legend {
+    gap: 12px;
+    font-size: 0.54rem;
+  }
+
+  .signature {
+    font-size: 0.74rem;
+  }
+
+  .audio-dock {
+    padding: 6px 10px 6px 6px;
+    gap: 7px;
+  }
+
+  .audio-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .audio-volume {
+    width: 56px;
+  }
+
+  /* Dans le lecteur, le son reste accessible au-dessus de la navigation. */
+  html.is-reader-open .audio-dock {
+    z-index: 75;
+    bottom: calc(var(--safe-bottom) + 76px);
+    right: 10px;
+    padding: 5px;
+    background: rgba(8, 11, 18, 0.68);
+  }
+
+  html.is-reader-open .audio-volume {
+    display: none;
+  }
+
+  html.is-finale-open .audio-dock {
+    z-index: 85;
+    top: calc(var(--safe-top) + 12px);
+    right: 12px;
+    bottom: auto;
+    padding: 5px;
+  }
+
+  html.is-finale-open .audio-volume {
+    display: none;
+  }
+
+  .finale-close .bar-button-label {
+    display: none;
+  }
+
+  .toast {
+    bottom: calc(var(--safe-bottom) + 84px);
+  }
+
+  html.is-reader-open .toast,
+  html.is-finale-open .toast {
+    bottom: calc(var(--safe-bottom) + 18px);
+  }
+
+  .dev-toggle {
+    bottom: calc(var(--safe-bottom) + 12px);
+    left: 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  :root {
+    --page-pad: 15px;
+  }
+
+  .calendar-topline {
+    margin-bottom: 30px;
+  }
+
+  .calendar-title {
+    margin-top: 10px;
+    font-size: clamp(2.3rem, 12.8vw, 3rem);
+  }
+
+  .dash-cell {
+    min-height: 66px;
+    padding: 12px 11px;
+  }
+
+  .dash-value {
+    font-size: 1.6rem;
+  }
+
+  .dash-label {
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+  }
+
+  .countdown {
+    font-size: 1.22rem;
+  }
+
+  .constellation {
+    height: 430px;
+  }
+
+  .node {
+    width: 40px;
+    height: 40px;
+  }
+
+  .node-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .node-number {
+    font-size: 0.48rem;
+  }
+
+  .footer-actions .ghost-button {
+    font-size: 0.62rem;
+  }
+
+  .audio-volume {
+    width: 44px;
+  }
+
+  .finale-title {
+    font-size: 2.45rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .wordmark span:not(.wordmark-dot) {
+    font-size: 0.58rem;
+  }
+
+  .topline-date {
+    display: none;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash-value {
+    font-size: 1.45rem;
+  }
+
+  .calendar-title {
+    font-size: 2.2rem;
+  }
+
+  .constellation {
+    height: 400px;
+  }
+
+  .audio-volume {
+    display: none;
+  }
+
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Orientation paysage sur téléphone ------------------------------------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro-constellation {
+    width: 110vmax;
+    height: 110vmax;
+  }
+
+  .intro-kicker,
+  .intro-note {
+    display: none;
+  }
+
+  .intro-title {
+    font-size: clamp(2rem, 8vh, 3.4rem);
+  }
+
+  .intro-sub {
+    margin-top: 8px;
+    font-size: 0.92rem;
+  }
+
+  .intro-enter {
+    margin-top: 12px;
+    min-height: 44px;
+  }
+
+  .intro-skip {
+    bottom: 8px;
+  }
+
+  .intro-foot {
+    display: none;
+  }
+
+  .calendar {
+    padding-top: 16px;
+  }
+
+  .calendar-topline {
+    margin-bottom: 20px;
+  }
+
+  .calendar-title {
+    font-size: 2.5rem;
+  }
+
+  .calendar-lede {
+    display: none;
+  }
+
+  .constellation {
+    height: 360px;
+  }
+
+  .reader-bar {
+    min-height: 42px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .reader-nav {
+    min-height: 44px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .nav-direction {
+    display: none;
+  }
+
+  .poem-scene {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  html.is-reader-open .audio-dock {
+    bottom: 52px;
+  }
+}
+
+/* Mouvement réduit ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-line {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .intro-node,
+  .intro-content {
+    opacity: 1 !important;
+  }
+
+  .entry-layer {
+    display: none !important;
+  }
+
+  .poem-scene[data-texture="stars"] .scene-texture,
+  .poem-scene[data-texture="snow"] .scene-texture,
+  .poem-scene[data-texture="embers"] .scene-texture,
+  .intro-orbit,
+  .intro-nebula,
+  .layout-finale .scene-motif {
+    animation: none !important;
+  }
+
+  .static-star {
+    animation: none !important;
+  }
+
+  .node.is-available {
+    animation: none !important;
+  }
+}
+
+/* Impression ------------------------------------------------------------- */
+
+@media print {
+  body {
+    color: #111;
+    background: #fff;
+  }
+
+  body::before,
+  .audio-dock,
+  .toast,
+  #dev-root,
+  #intro,
+  .reader-bar,
+  .reader-nav,
+  .finale-close,
+  .finale-fx,
+  .finale-veil {
+    display: none !important;
+  }
+
+  .reader,
+  .reader-shell,
+  .reader-scroll,
+  .finale,
+  .finale-shell,
+  .finale-scroll {
+    position: static;
+    height: auto;
+    overflow: visible;
+    color: #111;
+    background: #fff;
+  }
+
+  .poem-scene,
+  .finale-shell {
+    color: #111;
+    background: #fff;
+  }
+
+  .poem-paper {
+    border-color: #999;
+    box-shadow: none;
+  }
+
+  .poem-title,
+  .poem-text,
+  .poem-head,
+  .poem-end {
+    color: #111;
+  }
+}
