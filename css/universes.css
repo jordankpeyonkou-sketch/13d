@@ -1413,20 +1413,24 @@
    MOUVEMENT GLOBAL DU LECTEUR
    ========================================================================== */
 
-/* Révélation légère : même si le téléphone ralentit les animations, le vers
-   reste lisible (jamais en dessous de 50 % d'opacité). Aucun flou animé. */
+/* Révélation légère : toujours lisible (pas d'opacité à 0), évite le scintillement. */
 .verse-line {
   display: block;
   opacity: 1;
-  transform: translateY(6px);
-  animation: verse-in 300ms var(--ease-out) both;
-  animation-delay: calc(min(var(--i), 10) * 18ms);
+  transform: none;
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .verse-line {
+    animation: verse-in 260ms var(--ease-out) both;
+    animation-delay: calc(min(var(--i), 10) * 14ms);
+  }
 }
 
 @keyframes verse-in {
   from {
-    opacity: 0.5;
-    transform: translateY(6px);
+    opacity: 1;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -1435,30 +1439,11 @@
 }
 
 .is-reading .poem-paper {
-  animation:
-    poem-reveal 460ms var(--ease-out) both,
-    paper-unfold 620ms var(--ease-out) both;
-}
-
-@keyframes paper-unfold {
-  from {
-    clip-path: inset(16% 6% 0 6% round 18px);
-    opacity: 0.35;
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 0);
-    opacity: 1;
-  }
-}
-
-.is-reading .poem-head {
-  animation: part-in 420ms var(--ease-out) 60ms both;
+  /* Contenu visible immédiatement : évite le scintillement/repaint sur Chrome/Firefox. */
 }
 
 .is-reading .poem-title {
-  animation:
-    title-in 1.1s var(--ease-out) 180ms both,
-    title-breathe 9s ease-in-out 1.6s infinite;
+  animation: title-breathe 9s ease-in-out 1.6s infinite;
 }
 
 @keyframes title-in {
@@ -1480,7 +1465,7 @@
 }
 
 .is-reading .poem-rule {
-  animation: rule-open 1.1s var(--ease-out) 300ms both;
+  opacity: 1;
 }
 
 @keyframes rule-open {
@@ -1495,7 +1480,7 @@
 }
 
 .is-reading .poem-end {
-  animation: part-in 480ms var(--ease-out) 420ms both;
+  opacity: 1;
 }
 
 @keyframes part-in {
@@ -1536,7 +1521,31 @@
 }
 
 .is-reading .scene-glow {
-  animation: scene-bloom 2.4s var(--ease-out) both;
+  opacity: 1;
+}
+
+/* Les animations de révélation 0->1 provoquaient du scintillement sur
+   Chrome/Firefox mobile (compositor/throttling). Contenu toujours lisible. */
+@media (max-width: 700px) {
+  .verse-line,
+  .is-reading .poem-title,
+  .is-reading .poem-end,
+  .is-reading .scene-glow,
+  .scene-decor,
+  .scene-decor * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .verse-line {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .is-reading .poem-title {
+    filter: none;
+  }
 }
 
 @keyframes scene-bloom {

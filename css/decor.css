@@ -13,7 +13,9 @@
   overflow: hidden;
   pointer-events: none;
   color: var(--p-accent, #d8b56a);
-  contain: paint;
+  contain: layout style paint;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 /* Halo central ------------------------------------------------------------- */
@@ -853,7 +855,7 @@
 /* Entrée du décor ---------------------------------------------------------- */
 
 .scene-decor {
-  animation: decor-arrive 450ms var(--ease-out) both;
+  opacity: 1;
 }
 
 @keyframes decor-arrive {

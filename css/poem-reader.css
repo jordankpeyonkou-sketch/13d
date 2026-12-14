@@ -503,7 +503,6 @@
 
 .is-reading .poem-paper {
   display: block;
-  animation: poem-reveal 460ms var(--ease-out) both;
 }
 
 .poem-head {
