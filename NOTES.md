@@ -105,3 +105,10 @@ La refonte est donc menée **par couches successives, sans casser le site en lig
 - **Texte, lettre, musique, date** : `js/config.js` et `data/poems.js` (les poèmes ne sont jamais réécrits).
 - **Désactiver les univers animés** (diagnostic) : atelier `?atelier=1`, case « Atmosphères animées des poèmes ».
 - **Lecture simple / accessibilité** : atelier `?atelier=1`, case « Lecture simple », ou `localStorage["f20.pref.simple"] = "true"`. Le contour clavier se règle dans `css/accessibility.css`.
+
+## Publication (faite ici)
+
+- **Dépôt GitHub** : <https://github.com/jordankpeyonkou-sketch/13d> (public).
+- **Site en ligne** : <https://jordankpeyonkou-sketch.github.io/13d/>.
+- **Hébergement** : GitHub Pages sert la branche `main` à la racine du dépôt. `netlify.toml` reste disponible pour un déploiement Netlify.
+- **Mise à jour** : `git add .`, `git commit -m "..."`, puis `git push`. Les gros ajouts passent mieux en petits commits (les connexions longues peuvent être réinitialisées).
