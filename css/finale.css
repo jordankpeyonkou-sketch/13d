@@ -234,8 +234,8 @@
   border: 1px solid color-mix(in srgb, var(--tile-ink) 13%, transparent);
   border-radius: 3px;
   transition: transform 360ms var(--ease-out), border-color 300ms ease, box-shadow 360ms ease;
-  animation: tile-in 800ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 35ms);
+  animation: tile-in 520ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 16ms);
 }
 
 .mosaic-tile:hover,

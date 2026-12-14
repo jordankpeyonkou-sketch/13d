@@ -446,8 +446,8 @@
 
 @keyframes tile-in {
   from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    opacity: 0.4;
+    transform: translateY(12px) scale(0.98);
   }
   to {
     opacity: 1;

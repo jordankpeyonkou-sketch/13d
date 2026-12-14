@@ -1413,19 +1413,23 @@
    MOUVEMENT GLOBAL DU LECTEUR
    ========================================================================== */
 
+/* Révélation légère : même si le téléphone ralentit les animations, le vers
+   reste lisible (jamais en dessous de 50 % d'opacité). Aucun flou animé. */
 .verse-line {
   display: block;
-  opacity: 0;
-  filter: blur(3px);
-  transform: translateY(8px);
-  animation: verse-in 460ms var(--ease-out) both;
-  animation-delay: calc(80ms + min(var(--i), 14) * 24ms);
+  opacity: 1;
+  transform: translateY(6px);
+  animation: verse-in 300ms var(--ease-out) both;
+  animation-delay: calc(min(var(--i), 10) * 18ms);
 }
 
 @keyframes verse-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
   to {
     opacity: 1;
-    filter: blur(0);
     transform: none;
   }
 }

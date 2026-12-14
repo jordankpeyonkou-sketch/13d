@@ -465,6 +465,7 @@
 
 .poem-paper {
   position: relative;
+  z-index: 0;
   isolation: isolate;
   display: none;
   min-width: 0;
@@ -2348,9 +2349,14 @@
     -webkit-backdrop-filter: none !important;
   }
 
-  /* Pas de découpe clip-path sur téléphone : simple fondu, bien plus fluide. */
-  .poem-scene.is-reading .poem-paper {
-    animation: poem-reveal 300ms var(--ease-out) both;
+  /* Sur téléphone, le contenu de la carte s'affiche immédiatement : les
+     animations d'entrée ne doivent jamais retarder la lecture. */
+  .poem-scene.is-reading .poem-paper,
+  .poem-scene.is-reading .poem-head,
+  .poem-scene.is-reading .poem-title,
+  .poem-scene.is-reading .poem-rule,
+  .poem-scene.is-reading .poem-end {
+    animation: none;
   }
 
   /* Le sceau du coin reste entier au lieu d'être rogné par le bord. */
