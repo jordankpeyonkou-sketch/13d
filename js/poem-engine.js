@@ -492,6 +492,9 @@ export class PoemReader {
   }
 
   playEntry(animation) {
+    // Sur téléphone, la couche d'ouverture pleine page retardait l'affichage :
+    // on entre directement dans le poème.
+    if (window.matchMedia?.("(max-width: 700px)").matches) return;
     const existing = this.shell.querySelector(".entry-layer");
     if (existing) existing.remove();
     const layer = document.createElement("div");

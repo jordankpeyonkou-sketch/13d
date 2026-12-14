@@ -19,8 +19,8 @@ const TAU = Math.PI * 2;
    courte sur téléphone pour que le poème apparaisse vite. */
 function phaseDurations() {
   const quality = currentQuality();
-  if (quality === "low") return [340, 300];
-  if (quality === "mid") return [540, 470];
+  if (quality === "low") return [260, 240];
+  if (quality === "mid") return [380, 340];
   return [820, 740];
 }
 
@@ -75,7 +75,7 @@ export class Junction {
 
   resize() {
     if (!this.canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, currentQuality() === "high" ? 1.5 : 1);
     const width = Math.round(window.innerWidth * dpr);
     const height = Math.round(window.innerHeight * dpr);
     if (width === this.width && height === this.height) return;

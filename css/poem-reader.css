@@ -2350,7 +2350,7 @@
 
   /* Pas de découpe clip-path sur téléphone : simple fondu, bien plus fluide. */
   .poem-scene.is-reading .poem-paper {
-    animation: poem-reveal 360ms var(--ease-out) both;
+    animation: poem-reveal 300ms var(--ease-out) both;
   }
 
   /* Le sceau du coin reste entier au lieu d'être rogné par le bord. */

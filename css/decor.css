@@ -853,7 +853,7 @@
 /* Entrée du décor ---------------------------------------------------------- */
 
 .scene-decor {
-  animation: decor-arrive 600ms var(--ease-out) both;
+  animation: decor-arrive 450ms var(--ease-out) both;
 }
 
 @keyframes decor-arrive {
