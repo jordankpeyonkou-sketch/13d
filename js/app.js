@@ -9,6 +9,7 @@ import { POEMS, PHASES_META, findPoem } from "../data/poems.js";
 import { SkyView } from "./sky.js";
 import { PoemReader } from "./poem-engine.js";
 import { FinaleView } from "./finale.js";
+import { preloadDecorAssets } from "./decor.js";
 import { AudioEngine } from "./audio-engine.js";
 import { Starfield } from "./animation-engine.js";
 import { startMotion } from "./motion.js";
@@ -282,11 +283,17 @@ function refreshAll() {
   updateDevUI(data);
 }
 
+let decorPreloaded = false;
+
 function openPoem(poem) {
   if (!poem) return;
   state.currentAmbience = poem.soundscape;
   skyView.pauseWave();
   reader.openPoem(poem);
+  if (!decorPreloaded) {
+    decorPreloaded = true;
+    preloadDecorAssets();
+  }
 }
 
 function openFinale() {

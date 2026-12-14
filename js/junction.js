@@ -5,16 +5,24 @@
  * fogDissolve, inkBleed, doorPush, prismSplit, radialBloom, curtain,
  * verticalSeam, timelapse, lanternRise.
  *
- * Le principe est toujours le même : un voile couvre l'écran (1,15 s), la
- * scène est remplacée à couvert, puis le voile se retire (1,15 s). Sous
- * `prefers-reduced-motion`, simple fondu de 600 ms.
+ * Le principe est toujours le même : un voile couvre l'écran, la scène est
+ * remplacée à couvert, puis le voile se retire. Les durées raccourcissent sur
+ * téléphone et en qualité moyenne ou basse. Sous `prefers-reduced-motion`,
+ * simple fondu de 600 ms.
  */
 
-import { prefersReducedMotion } from "./motion.js";
+import { prefersReducedMotion, currentQuality } from "./motion.js";
 
-const COVER_MS = 1150;
-const UNCOVER_MS = 1050;
 const TAU = Math.PI * 2;
+
+/* Durées adaptées à l'appareil : la transition reste une respiration, mais
+   courte sur téléphone pour que le poème apparaisse vite. */
+function phaseDurations() {
+  const quality = currentQuality();
+  if (quality === "low") return [340, 300];
+  if (quality === "mid") return [540, 470];
+  return [820, 740];
+}
 
 function easeInOut(value) {
   return value < 0.5
@@ -118,11 +126,12 @@ export class Junction {
       return;
     }
 
-    await this.phase(token, name, palette, "cover", COVER_MS);
+    const [cover, uncover] = phaseDurations();
+    await this.phase(token, name, palette, "cover", cover);
     if (this.token !== token) return;
     swap();
-    await new Promise((resolve) => setTimeout(resolve, 90));
-    await this.phase(token, name, palette, "uncover", UNCOVER_MS);
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    await this.phase(token, name, palette, "uncover", uncover);
     if (this.token !== token) return;
     this.finish(token);
   }

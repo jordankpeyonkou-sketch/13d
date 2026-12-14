@@ -506,7 +506,7 @@ export class PoemReader {
     const timer = window.setTimeout(() => {
       layer.remove();
       this.timers.delete(timer);
-    }, 1750);
+    }, 1250);
     this.timers.add(timer);
   }
 

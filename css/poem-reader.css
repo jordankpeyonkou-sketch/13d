@@ -497,7 +497,7 @@
 
 .is-reading .poem-paper {
   display: block;
-  animation: poem-reveal 900ms var(--ease-out) both;
+  animation: poem-reveal 460ms var(--ease-out) both;
 }
 
 .poem-head {
@@ -2322,4 +2322,31 @@
 
 .junction-canvas[hidden] {
   display: none;
+}
+
+/* Téléphones : les flous plein écran coûtent cher ; le fond de lisibilité
+   suffit à garder le texte net. */
+@media (max-width: 700px) {
+  .poem-scene .poem-paper,
+  .poem-scene .layout-wash .poem-paper,
+  .poem-scene .layout-glasshouse .poem-paper,
+  .poem-scene .layout-split-left .poem-paper,
+  .poem-scene .layout-column-left .poem-paper,
+  .poem-scene .layout-orbit .poem-paper,
+  .poem-scene .layout-dramatic .poem-paper,
+  .poem-scene .layout-horizon .poem-paper {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Ouverture plus courte : on entre dans le poème, pas dans l'attente. */
+  .entry-layer {
+    animation-delay: 0.62s;
+    animation-duration: 0.34s;
+  }
+
+  .entry-layer > * {
+    animation-delay: 0.05s !important;
+    animation-duration: 0.78s !important;
+  }
 }

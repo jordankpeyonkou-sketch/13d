@@ -390,6 +390,33 @@ export function decorAssetsMarkup(poem) {
   return assetsForPoem(poem).map(assetMarkup).join("");
 }
 
+/* Précharge les illustrations pendant les temps morts : les poèmes suivants
+   s'ouvrent sans attendre le réseau. Rien n'est chargé en « économie de
+   données ». */
+let preloading = false;
+
+export function preloadDecorAssets() {
+  if (preloading || typeof Image === "undefined") return;
+  if (navigator.connection?.saveData) return;
+  preloading = true;
+  const sources = [...new Set(Object.values(DECOR_ASSETS).map((meta) => meta.src))];
+  const schedule = (fn) =>
+    window.requestIdleCallback
+      ? window.requestIdleCallback(fn, { timeout: 2500 })
+      : window.setTimeout(fn, 350);
+  const loadNext = () => {
+    const src = sources.shift();
+    if (!src) return;
+    const image = new Image();
+    image.decoding = "async";
+    const done = () => schedule(loadNext);
+    image.addEventListener("load", done, { once: true });
+    image.addEventListener("error", done, { once: true });
+    image.src = new URL(src, document.baseURI).href;
+  };
+  schedule(loadNext);
+}
+
 /* ------------------------------------------------------------------ */
 /* API                                                                 */
 /* ------------------------------------------------------------------ */

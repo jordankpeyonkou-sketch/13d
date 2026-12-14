@@ -14,6 +14,7 @@
 
 import { universeImage } from "./universes.js";
 import { LightField } from "./lightfield.js";
+import { currentQuality } from "./motion.js";
 
 const TAU = Math.PI * 2;
 
@@ -112,7 +113,8 @@ class ParticleField {
     if (width === this.width && height === this.height) return;
     this.width = width;
     this.height = height;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const quality = currentQuality();
+    this.dpr = Math.min(window.devicePixelRatio || 1, quality === "low" ? 1 : quality === "mid" ? 1.2 : 1.5);
     this.canvas.width = Math.round(width * this.dpr);
     this.canvas.height = Math.round(height * this.dpr);
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
@@ -122,7 +124,9 @@ class ParticleField {
 
   seed() {
     const area = (this.width * this.height) / (360 * 640);
-    const target = clamp(Math.round(this.preset.count * clamp(area, 0.55, 1.9)), 12, 192);
+    const quality = currentQuality();
+    const density = quality === "low" ? 0.55 : quality === "mid" ? 0.75 : 1;
+    const target = clamp(Math.round(this.preset.count * clamp(area, 0.55, 1.9) * density), 10, 192);
     this.particles = [];
     for (let index = 0; index < target; index += 1) {
       const [minSize, maxSize] = this.preset.size;
@@ -153,6 +157,9 @@ class ParticleField {
     if (this.running || document.hidden) return;
     this.running = true;
     this.last = 0;
+    this.lastPaint = 0;
+    const quality = currentQuality();
+    this.frameInterval = quality === "low" ? 1000 / 24 : quality === "mid" ? 1000 / 38 : 0;
     this.frame = requestAnimationFrame(this.tick);
   }
 
@@ -165,8 +172,13 @@ class ParticleField {
   tick(timestamp) {
     if (!this.running) return;
     if (!this.last) this.last = timestamp;
+    if (this.frameInterval && this.lastPaint && timestamp - this.lastPaint < this.frameInterval) {
+      this.frame = requestAnimationFrame(this.tick);
+      return;
+    }
     const dt = Math.min((timestamp - this.last) / 1000, 0.05);
     this.last = timestamp;
+    this.lastPaint = timestamp;
     this.clock += dt;
     this.update(dt);
     this.draw();

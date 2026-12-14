@@ -912,10 +912,43 @@
 
   .decor-cloud {
     opacity: 0.12;
+    filter: blur(2px);
   }
 
   .decor-rings {
     width: 116vmin;
+  }
+
+  /* Sur téléphone, les grands calques restent beaux mais immobiles :
+     moins de repeintures pendant la lecture. */
+  .decor-asset,
+  .decor-halo,
+  .decor-orb,
+  .decor-branch,
+  .decor-vine,
+  .decor-rays,
+  .decor-rings i,
+  .slot-mandala,
+  .slot-tapestry,
+  .slot-ornament,
+  .slot-divider {
+    animation: none !important;
+  }
+
+  .bolt-halo {
+    filter: blur(3px);
+  }
+
+  .bolt-glow {
+    filter: blur(1px);
+  }
+
+  .bolt-fork.is-halo {
+    filter: blur(2px);
+  }
+
+  .decor-bolt-flare {
+    filter: blur(4px);
   }
 
   .slot-branch-left,
@@ -996,6 +1029,22 @@
   .decor-bolt-wrap {
     opacity: 0.2;
   }
+}
+
+/* Qualité basse : on garde le décor, on coupe les mouvements coûteux. */
+[data-quality="low"] .decor-asset,
+[data-quality="low"] .slot-mandala,
+[data-quality="low"] .slot-tapestry,
+[data-quality="low"] .slot-ornament,
+[data-quality="low"] .slot-divider,
+[data-quality="low"] .decor-halo,
+[data-quality="low"] .decor-orb,
+[data-quality="low"] .decor-branch,
+[data-quality="low"] .decor-cloud,
+[data-quality="low"] .decor-vine,
+[data-quality="low"] .decor-rays,
+[data-quality="low"] .decor-rings i {
+  animation: none !important;
 }
 
 /* Lecture simple ----------------------------------------------------------- */
