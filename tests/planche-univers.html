@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planche des univers — 20 fragments</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px clamp(16px, 4vw, 48px) 64px;
+      background: #0b0d12;
+      color: #ece3cf;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    header { max-width: 78ch; margin-bottom: 28px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 400; }
+    header p { margin: 6px 0; color: #a79d8a; line-height: 1.55; }
+    code { font-family: ui-monospace, "Courier New", monospace; font-size: .85em; color: #e8c877; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 10px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 400;
+      letter-spacing: .02em;
+    }
+    .card h2 span { color: #e8c877; }
+    .meta { margin: 0; font-size: .7rem; color: #948b7a; letter-spacing: .04em; text-transform: uppercase; }
+    .thumbs { display: flex; gap: 6px; }
+    .thumbs figure { flex: 1; margin: 0; min-width: 0; }
+    .thumbs img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #16181f;
+    }
+    .thumbs figcaption { margin-top: 3px; font-size: .6rem; color: #7f7768; text-align: center; }
+    .intro {
+      margin: 0;
+      font-size: .86rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: #c7bda9;
+    }
+    .note { margin-top: 36px; padding: 16px 18px; border-left: 2px solid #e8c877; background: rgba(232, 200, 119, .06); font-size: .85rem; line-height: 1.6; color: #b9af9c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Planche des univers</h1>
+    <p>Chaque fragment relie une à trois images fournies, une famille de particules et un emblème animé.</p>
+    <p>L'attribution est <strong>provisoire</strong> : elle vient des noms de fichiers et des palettes, sans jugement esthétique. Dites simplement quelles images échanger.</p>
+    <p>Réglage : <code>js/universes.js</code>.</p>
+  </header>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+
+  <p class="note">
+    Les images sont affichées en vignettes ; dans l'expérience réelle elles occupent tout le fond, en parallaxe lente, derrière un voile de lisibilité et des particules animées.
+  </p>
+
+  <script type="module">
+    import { POEMS } from "../data/poems.js";
+    import { UNIVERSES, universeImage } from "../js/universes.js";
+
+    const grid = document.getElementById("grid");
+    grid.innerHTML = POEMS.map((poem) => {
+      const universe = UNIVERSES[poem.id];
+      if (!universe) return "";
+      const thumbs = universe.images.map((id) => `
+        <figure>
+          <img src="../${universeImage(id)}" alt="Image ${id}" loading="lazy">
+          <figcaption>${id}</figcaption>
+        </figure>`).join("");
+      return `
+        <article class="card">
+          <h2><span>${poem.number}</span> ${poem.title}</h2>
+          <p class="meta">${universe.label} · ${universe.particles} · ${universe.emblem} · ${universe.motion}</p>
+          <div class="thumbs">${thumbs}</div>
+          <p class="intro">${poem.introduction}</p>
+        </article>`;
+    }).join("");
+  </script>
+</body>
+</html>

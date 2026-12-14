@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="20 fragments de toi — une traversée poétique en vingt univers, pour le 13 décembre.">
+  <meta property="og:title" content="20 fragments de toi">
+  <meta property="og:description" content="Une traversée en vingt poèmes. Un nouveau fragment toutes les trente secondes.">
+  <meta property="og:type" content="website">
+  <title>20 fragments de toi</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8c877' d='M12 1.8l1.8 7.9 7.9 1.8-7.9 1.8L12 22.2l-1.8-8.9L2.3 11.5l7.9-1.8L12 1.8Z'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/fonts/inter-tight-normal-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/poem-reader.css">
+  <link rel="stylesheet" href="css/universes.css">
+  <link rel="stylesheet" href="css/decor.css">
+  <link rel="stylesheet" href="css/finale.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Introduction cinématographique ------------------------------------ -->
+    <section id="intro" class="intro" aria-labelledby="intro-title" hidden>
+      <div class="intro-photo" aria-hidden="true"></div>
+      <canvas id="intro-canvas" class="intro-canvas" aria-hidden="true"></canvas>
+      <div class="intro-nebula" aria-hidden="true"></div>
+      <div class="intro-orbit" aria-hidden="true"></div>
+
+      <div class="intro-ornaments" aria-hidden="true">
+        <span class="intro-ornament is-mandala"></span>
+        <span class="intro-ornament is-frame"></span>
+        <span class="intro-ornament is-corner-left"></span>
+        <span class="intro-ornament is-corner-right"></span>
+      </div>
+
+      <svg class="intro-constellation" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid meet" data-intro-constellation aria-hidden="true" focusable="false"></svg>
+
+      <p class="intro-micro intro-micro-tl" aria-hidden="true">13.12.2026</p>
+      <p class="intro-micro intro-micro-tr" aria-hidden="true">pour Lucienne</p>
+      <p class="intro-micro intro-micro-bl" aria-hidden="true">vingt poèmes</p>
+
+      <div class="intro-content">
+        <p class="intro-kicker">Une traversée en vingt fragments</p>
+        <h1 id="intro-title" class="intro-title">
+          <span>20 fragments</span>
+          <em>de toi</em>
+        </h1>
+        <p class="intro-sub">Vingt poèmes, vingt univers, un seul nom : le tien.</p>
+        <button id="intro-enter" class="gold-button intro-enter" type="button">
+          <span>Entrer dans la constellation</span>
+          <span class="button-star" aria-hidden="true">✦</span>
+        </button>
+        <div class="intro-sound" role="group" aria-label="Choix du son à l’entrée">
+          <button class="intro-sound-btn" type="button" data-sound-choice="on">Avec le son</button>
+          <span class="intro-sound-dot" aria-hidden="true">·</span>
+          <button class="intro-sound-btn" type="button" data-sound-choice="off">Sans le son</button>
+        </div>
+        <p class="intro-note">Le son accompagne l’expérience. Tu pourras le couper à tout moment.</p>
+      </div>
+
+      <button id="intro-skip" class="intro-skip" type="button">Passer l’introduction</button>
+    </section>
+
+    <!-- Ciel interactif --------------------------------------------------- -->
+    <main id="calendar" class="home" aria-label="Le ciel des vingt fragments"></main>
+
+    <!-- Lecteur de poème -------------------------------------------------- -->
+    <div id="reader" class="reader" hidden></div>
+
+    <!-- Finale ------------------------------------------------------------ -->
+    <div id="finale" class="finale" hidden></div>
+
+    <!-- Notifications ----------------------------------------------------- -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Contrôle audio global --------------------------------------------- -->
+    <div id="audio-dock" class="audio-dock" data-enabled="true" aria-label="Contrôle du son">
+      <button id="audio-toggle" class="audio-toggle" type="button" aria-pressed="true" aria-label="Couper le son de l’expérience" title="Couper le son">
+        <svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/>
+          <path d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/>
+          <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <label class="sr-only" for="audio-volume">Volume du son</label>
+      <input id="audio-volume" class="audio-volume" type="range" min="0" max="100" step="1" value="60" aria-label="Volume du son">
+    </div>
+
+    <!-- Mode développeur (jamais visible sans ?atelier=1) ----------------- -->
+    <div id="dev-root"></div>
+
+    <noscript>
+      <div class="noscript">
+        <h1>20 fragments de toi</h1>
+        <p>Cette expérience poétique a besoin de JavaScript pour s’ouvrir.</p>
+        <p>Active JavaScript puis recharge la page.</p>
+      </div>
+    </noscript>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
