@@ -740,7 +740,10 @@
    CARTE DU POÈME : PEAU VISUELLE PROPRE À L'UNIVERS
    ========================================================================== */
 
-.poem-scene .poem-paper {
+/* Les papiers « lettre » et « carnet » ont leur propre matière crème et une
+   encre foncée : la peau sombre de l'univers ne doit pas les recouvrir, sinon
+   le texte devient illisible (contraste ~1,1). */
+.poem-scene:not(.layout-letter):not(.layout-scrapbook) .poem-paper {
   --u-card-veil: 82%;
   --u-card-radius: 3px;
 
