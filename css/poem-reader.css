@@ -290,7 +290,8 @@
 
 .scene-bg,
 .scene-texture,
-.scene-glow {
+.scene-glow,
+.scene-pair {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -308,8 +309,12 @@
   opacity: 0.7;
 }
 
+.scene-glow,
+.scene-pair {
+  z-index: 1;
+}
+
 .scene-glow {
-  z-index: 2;
   background: radial-gradient(
     38% 32% at 72% 28%,
     color-mix(in srgb, var(--p-glow) 13%, transparent),
@@ -375,7 +380,7 @@
 
 .scene-content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: min(100%, 760px);
   min-width: 0;
   max-width: 100%;
@@ -479,6 +484,8 @@
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.33);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 /* Fond de lisibilité : garantit un contraste suffisant même quand le décor
@@ -1991,6 +1998,13 @@
     padding-top: calc(var(--safe-top) + 5px);
     padding-bottom: 5px;
     gap: 6px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .poem-paper {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .bar-button {
