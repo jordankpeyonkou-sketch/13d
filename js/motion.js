@@ -67,7 +67,9 @@ function tick(timestamp) {
   last = timestamp;
   elapsed += dt;
 
-  document.documentElement.style.setProperty("--breath", breathValue(elapsed).toFixed(4));
+  // Pas de setProperty("--breath") à chaque image : aucune règle CSS ne
+  // l'utilise, et l'écrire 60 fois par seconde invalidait le style de la
+  // racine pour rien (coût inutile sur téléphone).
 
   // Moniteur de cadence : moyenne sur 90 images, deux mesures lentes de suite
   // font descendre d'un cran. On ne remonte jamais pendant une visite.

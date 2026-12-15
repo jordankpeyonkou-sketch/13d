@@ -1149,6 +1149,21 @@
 
 /* Contrôles globaux posés sur le ciel ------------------------------------- */
 
+/* Pendant la lecture d'un poème ou la célébration, le ciel est couvert par
+   une couche plein écran : ses ~80 animations d'étoiles ne doivent plus
+   tourner derrière (chauffe et chute de FPS sur téléphone). */
+html.is-reader-open #calendar *,
+html.is-finale-open #calendar * {
+  animation-play-state: paused !important;
+}
+
+/* Navigateurs récents : on va plus loin, le ciel n'est plus rendu du tout
+   tant qu'il est caché (les anciens ignorent simplement cette règle). */
+html.is-reader-open #calendar,
+html.is-finale-open #calendar {
+  content-visibility: hidden;
+}
+
 html:not(.is-reader-open):not(.is-finale-open) .audio-dock {
   top: calc(var(--safe-top) + 12px);
   right: max(14px, env(safe-area-inset-right, 0px));
